@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MLE GROUP – Về Chúng Tôi</title>
+    <!-- Tải Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Định nghĩa màu sắc tùy chỉnh theo yêu cầu */
+        :root {
+            --color-blue: #004aad;
+            --color-yellow: #fcbf49;
+            --color-black: #111;
+            --color-red: #d62828;
+            --color-gray-bg: #f7f7f7;
+            /* --- Biến mới: Kích thước logo Navbar --- */
+            --logo-size: 48px; /* Tương đương h-12 w-12 (48px) */
+        }
+
+        /* Thiết lập font chữ Inter làm mặc định */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--color-gray-bg);
+            scroll-behavior: smooth;
+        }
+
+        /* Styling cho Navbar */
+        .navbar-visible {
+            transform: translateY(0);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+        .navbar-hidden {
+            transform: translateY(-100%);
+        }
+        
+        /* Ẩn thanh cuộn mặc định cho Timeline */
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+        .scrollbar-hide {
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
+        }
+
+        /* Hero Background Styling */
+        .hero {
+            background-image: url('1.png');
+        }
+
+        /* Border frame cho ảnh */
+        .img-accent-frame {
+            border: 5px solid var(--color-yellow);
+            border-radius: 1rem;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+            transition: transform 0.3s ease;
+        }
+        .img-accent-frame:hover {
+            transform: scale(1.02);
+        }
+
+        /* Underline cho tiêu đề */
+        .custom-underline {
+            display: block;
+            width: 120px;
+            height: 4px;
+            background-color: var(--color-blue);
+            margin-bottom: 1.5rem;
+            border-radius: 2px;
+        }
+
+        /* Class tùy chỉnh cho logo Navbar sử dụng biến CSS */
+        .navbar-logo-img {
+            width: 115px;
+            height: 100px;
+        }
+
+        /* --- RESPONSIVE / MOBILE FIXES --- */
+        /* toàn cục ảnh scale đúng */
+        img { max-width: 100%; height: auto; display: block; }
+
+        /* nav: chuẩn desktop / mobile */
+        nav .menu { display: flex; gap: 1.25rem; align-items: center; }
+        .hamburger { display: none; background: transparent; border: 0; align-items: center; gap: 8px; cursor: pointer; }
+        .mobile-menu { display: none; }
+
+        /* logos / cards responsive */
+        .brands-row { display: flex; gap: 1.25rem; flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 8px; }
+        .brands-row .card { flex: 0 0 260px; min-width: 220px; }
+
+        /* team grid responsive tweaks (equal cards) */
+        .team-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+
+        /* BREAKPOINTS */
+        @media (max-width: 1024px) {
+            .team-grid { grid-template-columns: repeat(2, 1fr); }
+            .navbar-logo-img { height: 52px; }
+        }
+        @media (max-width: 768px) {
+            body { padding-top: 64px; } /* header height adjust */
+            header#navbar { padding: 10px 12px; }
+            /* ẩn menu desktop, show hamburger */
+            nav .menu { display: none; }
+            .hamburger { display: inline-flex; }
+            .mobile-menu { display: none; flex-direction: column; gap: 8px; position: absolute; top: 100%; left: 0; right: 0; background: #ffffff; padding: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.08); z-index: 55; }
+            /* brands row becomes wrap-on-small or scroll */
+            .brands-row { flex-wrap: nowrap; }
+            .brands-row .card { flex: 0 0 72%; min-width: 220px; }
+            .team-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 420px) {
+            .navbar-logo-img { height: 44px; }
+            .brands-row .card { flex: 0 0 88%; }
+        }
+
+        /* visible class for mobile menu */
+        .mobile-menu.open { display: flex; }
+        /* make hero responsive */
+        .hero { min-height: 36vh; background-size: cover; }
+        /* ensure cards don't overflow */
+        .img-accent-frame { max-width: 100%; }
+        /* ensure footer links wrap nicely */
+        footer .flex.flex-wrap { gap: .5rem; }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR (Màu Trắng Xám - Ẩn/Hiện Thông Minh) -->
+<header id="navbar" class="fixed top-0 w-full bg-white transition-transform duration-300 z-50 p-4 md:px-10 navbar-visible shadow-lg">
+        <div class="max-w-7xl mx-auto flex justify-between items-center h-16">
+            <!-- Logo (Sử dụng class navbar-logo-img tùy chỉnh) -->
+            <div class="flex items-center space-x-2 transform hover:scale-105 transition duration-300">
+                <img src="logo.jpg" alt="AgriTech Logo" class="navbar-logo-img rounded-full object-cover p-1" />
+                <span class="text-2xl font-black" style="color: var(--color-blue);">MLE<span class="text-gray-800">GROUP</span></span>
+            </div>
+
+        <!-- Menu điều hướng (desktop menu + mobile menu) -->
+        <nav>
+            <div class="menu">
+                <ul class="flex items-center space-x-4 md:space-x-8">
+                    <li class="hidden md:block"><a href="#" class="text-gray-700 hover:text-gray-900 font-medium transition duration-200 text-base">Trang Chủ</a></li>
+                    <li><a href="#" class="text-white bg-gray-800 px-3 py-1.5 rounded-md font-bold transition duration-200 text-base hover:bg-gray-700">Về Chúng Tôi</a></li>
+                    <li class="hidden md:block"><a href="#" class="text-gray-700 hover:text-gray-900 font-medium transition duration-200 text-base">Máy Móc</a></li>
+                    <li class="hidden sm:block"><a href="#" class="text-gray-700 hover:text-gray-900 font-medium transition duration-200 text-base">Dịch Vụ</a></li>
+                    <li>
+                        <a href="#" class="px-4 py-2 rounded-lg font-bold text-white transition duration-300 hover:bg-red-700" style="background-color: var(--color-red); box-shadow: 0 4px 10px rgba(214, 40, 40, 0.3);">
+                            Liên Hệ
+                        </a>
+                    </li>
+                </ul>
+                <!-- hamburger (mobile) -->
+                <button class="hamburger ml-3 md:hidden" aria-label="Mở menu" aria-expanded="false" type="button">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+                </button>
+            </div>
+            <!-- mobile menu (hidden until opened) -->
+            <div class="mobile-menu" role="menu" aria-hidden="true">
+                <a href="#" class="py-2 px-3 rounded-md font-medium hover:bg-gray-100">Trang Chủ</a>
+                <a href="#" class="py-2 px-3 rounded-md font-medium hover:bg-gray-100">Về Chúng Tôi</a>
+                <a href="#" class="py-2 px-3 rounded-md font-medium hover:bg-gray-100">Máy Móc</a>
+                <a href="#" class="py-2 px-3 rounded-md font-medium hover:bg-gray-100">Dịch Vụ</a>
+                <a href="#" class="py-2 px-3 rounded-md font-bold text-white" style="background-color: var(--color-red);">Liên Hệ</a>
+            </div>
+        </nav>
+         </div>
+     </header>
+
+
+<!-- HERO -->
+<section class="hero h-[50vh] mt-16 relative flex justify-center items-center bg-center bg-cover bg-no-repeat">
+    
+    <div class="relative text-center text-white p-6">
+
+    </div>
+</section>
+
+
+<!-- INTRO -->
+<section class="py-20 px-4 text-center bg-white">
+    <div class="max-w-4xl mx-auto">
+        <h2 class="text-4xl font-bold mb-4" style="color: var(--color-blue);">MLE GROUP 株式会社</h2>
+
+    </div>
+</section>
+
+
+<!-- SECTION ĐỐI XỨNG (ORIGIN) -->
+<section class="py-16 md:py-24 px-4" style="background-color: var(--color-gray-bg);">
+    <div class="max-w-6xl mx-auto space-y-20">
+
+        <!-- Block 1: Văn bản bên trái, hình bên phải -->
+        <div class="flex flex-col md:flex-row gap-10 md:gap-16 items-center">
+            
+            <!-- Văn bản -->
+            <div class="md:w-1/2 text-center md:text-left">
+                <h2 class="text-4xl font-bold" style="color: var(--color-blue);">Giới thiệu VỀ MLE GROUP</h2>
+                <span class="custom-underline mx-auto md:mx-0"></span>
+                <p class="text-lg text-gray-700 mb-4 leading-relaxed">
+                    MLE GROUP được thành lập từ năm 1999 với tên ban đầu là "CÔNG TY TNHH DOANH NGHIỆP MINH LUÂN". sau hơn 25 năm đồng hành cùng nền nông nghiệp nước nhà và quốc tế, chúng tôi đã tạo được uy tín không những đối với khách hàng trong nước mà cả các nước bạn trong lĩnh vực :</p>
+                 <p class="text-lg text-red-700 mb-5 leading-relaxed">1. Mua bán máy móc, thiệt bị phụ tùng các loại máy nông nghiệp.</p>
+                 <p class="text-lg text-blue-700 mb-4 leading-relaxed">2. Sữa chữa, tân trang các lọai xe chuyên dùng trong nông nghiệp.</p>
+
+            </div>
+
+            <!-- Hình ảnh -->
+            <div class="md:w-1/2 flex justify-center">
+                <div class="img-accent-frame w-full max-w-md h-72">
+                    <img src="http://minhluan.com.vn/wp-content/uploads/2020/06/HUNG-LONG-YARD.jpg" alt="Nguồn Gốc Ý Tưởng" class="w-full h-full object-cover rounded-lg" />
+                </div>
+            </div>
+        </div>
+
+        <!-- Block 2: Hình bên trái, văn bản bên phải (Bố cục Đối Nghịch) -->
+        <div class="flex flex-col md:flex-row-reverse gap-10 md:gap-16 items-center">
+            
+            <!-- Văn bản -->
+            <div class="md:w-1/2 text-center md:text-left">
+                <h2 class="text-4xl font-bold" style="color: var(--color-blue);">Quan hệ quốc tế</h2>
+                <span class="custom-underline mx-auto md:mx-0"></span>
+                <p class="text-lg text-gray-700 leading-relaxed">
+                    Từ năm 2001 đến nay, chúng tôi đã không ngừng mở rộng hoạt động để đáp ứng những yêu cầu và mong muốn của khách hàng. Chúng tôi cung cấp cho thị trường nhãn hiệu máy máy nông nghiệp có thương hiệu để phục vụ cho việc sản xuất cho nhà nông.
+
+Ngày nay Doanh Nghiệp Tư Nhân Thương Mại Minh Luân mở rộng thêm qui mô sản xuất của mình thêm 2 chi nhánh ở Nhật và Úc, đồng thời cũng đã tạo dựng được một thương hiệu ở một số nước trên thế giới như Nhật Bản, Ý, Pháp, Tây Ban Nha, Úc, …
+                </p>
+            </div>
+
+            <!-- Hình ảnh -->
+            <div class="md:w-1/2 flex justify-center">
+                <div class="img-accent-frame w-full max-w-md h-72">
+                    <img src="https://minhluan.com.vn/wp-content/uploads/2020/05/mark3_title.jpg" alt="Đội ngũ AgriTech" class="w-full h-full object-cover rounded-lg" />
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+<!-- LOGO BRANDS (Các Hãng Máy Cày Đối Tác) -->
+<section class="py-20 px-4 bg-white">
+        <h2 class="text-4xl font-bold text-center mb-10" style="color: var(--color-blue);">Các hãng máy cày chúng tôi giao dịch</h2>
+    <div class="max-w-7xl mx-auto overflow-x-visible">
+        <div class="brands-row py-4 justify-center scrollbar-hide">
+
+            <!-- Card 1: Logo John Deere -->
+            <div class="card flex-shrink-0 w-72 p-6 bg-white rounded-xl shadow-xl transition duration-300 transform hover:scale-[1.05] border-2 border-[var(--color-blue)]">
+                 <!-- Placeholder Image (Thay bằng ảnh logo thật của bạn) -->
+                 <img src="iseki.png" alt="ISEKI" class="w-full h-20 object-contain mx-auto mb-4" />
+                 <p class="text-center font-bold text-xl text-gray-800" style="color: var(--color-blue);">ISEKI</p>
+             </div>
+ 
+             <!-- Card 2: Logo Kubota -->
+            <div class="card flex-shrink-0 w-72 p-6 bg-white rounded-xl shadow-xl transition duration-300 transform hover:scale-[1.05] border-2 border-[var(--color-yellow)]">
+                 <!-- Placeholder Image (Thay bằng ảnh logo thật của bạn) -->
+                 <img src="kubota.png" alt="Logo Kubota" class="w-full h-20 object-contain mx-auto mb-4" />
+                 <p class="text-center font-bold text-xl text-gray-800" style="color: var(--color-yellow);">Kubota</p>
+             </div>
+ 
+             <!-- Card 3: Logo New Holland -->
+            <div class="card flex-shrink-0 w-72 p-6 bg-white rounded-xl shadow-xl transition duration-300 transform hover:scale-[1.05] border-2 border-[var(--color-red)]">
+                 <!-- Placeholder Image (Thay bằng ảnh logo thật của bạn) -->
+                 <img src="mitsubishi.png" alt="Logo New Holland" class="w-full h-20 object-contain mx-auto mb-4" />
+                 <p class="text-center font-bold text-xl text-gray-800" style="color: var(--color-red);">MITSUBISHI</p>
+             </div>
+ 
+             <!-- Card 4: Logo Case IH -->
+            <div class="card flex-shrink-0 w-72 p-6 bg-white rounded-xl shadow-xl transition duration-300 transform hover:scale-[1.05] border-2 border-gray-400">
+                 <!-- Placeholder Image (Thay bằng ảnh logo thật của bạn) -->
+                 <img src="yanmar.png" alt="Logo Case IH" class="w-full h-20 object-contain mx-auto mb-4" />
+                 <p class="text-center font-bold text-xl text-gray-800">YANMAR</p>
+             </div>
+ 
+         </div>
+     </div>
+ </section>
+
+<!-- TEAM -->
+<section class="py-20 px-4" style="background-color: var(--color-gray-bg);">
+    <h2 class="text-4xl font-bold text-center mb-10" style="color: var(--color-blue);">Người Điều Hành Của Chúng Tôi</h2>
+    <div class="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+
+        <!-- Team Card 1 -->
+        <div class="bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition duration-300 transform hover:scale-[1.02]">
+            <img src="bn.png" alt="Nguyễn Minh Hòa" class="w-full h-64 object-cover" />
+            <div class="p-6 text-center">
+                <h3 class="text-xl font-bold mb-1 text-gray-800">Nguyen Thi Yen</h3>
+                <p class="text-sm" style="color: var(--color-red);">Tổng Giám Đốc Điều Hành 3 khu vực: Nhật Việt Úc</p>
+            </div>
+        </div>
+
+        <!-- Team Card 2 -->
+        <div class="bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition duration-300 transform hover:scale-[1.02]">
+            <img src="BA.jpg" alt="Trần Thu Vy" class="w-full h-64 object-cover" />
+            <div class="p-6 text-center">
+                <h3 class="text-xl font-bold mb-1 text-gray-800">Luong Van Minh luan</h3>
+                <p class="text-sm" style="color: var(--color-blue);">giám đốc điều hành chi nhánh Nhật Bản</p>
+            </div>
+        </div>
+
+        <!-- Team Card 3 -->
+        <div class="bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition duration-300 transform hover:scale-[1.02]">
+            <img src="c3.png" alt="Lê Quốc Đạt" class="w-full h-64 object-cover" />
+            <div class="p-6 text-center">
+                <h3 class="text-xl font-bold mb-1 text-gray-800">Luong Thi Linh</h3>
+                <p class="text-sm" style="color: var(--color-yellow);">giám đốc điều hành chi nhánh Úc</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- FOOTER -->
+<footer class="bg-gray-900 text-white py-10 px-4">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center text-center md:text-left space-y-4 md:space-y-0">
+        
+        <!-- Logo và Bản quyền -->
+        <div class="space-y-1">
+            <div class="flex items-center space-x-2 justify-center md:justify-start">
+                 <!-- Logo Placeholder (Đã tăng kích thước lên h-10 w-10) -->
+                <div class="h-10 w-10 rounded-full" style="background-color: var(--color-yellow);"></div>
+                <span class="text-xl font-black" style="color: var(--color-blue);">MLE<span class="text-white">GROUP</span></span>
+            </div>
+            <p class="text-sm text-gray-500">BẢN QUYỀN THUỘC: LUONG MINH HUY</p> Việt Nam &copy; 2025</p>
+        </div>
+
+        <!-- Liên kết (Đã tăng cường hiệu ứng hover) -->
+        <div class="flex flex-wrap justify-center space-x-6">
+            <a href="#" class="text-lg font-semibold transition duration-300 hover:scale-[1.05] hover:text-[var(--color-blue)]" style="color: var(--color-yellow);">Liên Hệ</a>
+            <a href="#" class="text-lg font-semibold transition duration-300 hover:scale-[1.05] hover:text-[var(--color-blue)]" style="color: var(--color-yellow);">Điều Khoản</a>
+            <a href="#" class="text-lg font-semibold transition duration-300 hover:scale-[1.05] hover:text-[var(--color-blue)]" style="color: var(--color-yellow);">Chính Sách</a>
+        </div>
+    </div>
+</footer>
+
+
+<!-- JAVASCRIPT cho NAVBAR Ẩn/Hiện -->
+<script>
+    // NAV hide/show + mobile menu toggle
+    let lastScroll = 0;
+    const navbar = document.getElementById("navbar");
+    const navbarHeight = navbar.offsetHeight;
+    const hamburger = document.querySelector('.hamburger');
+    const mobileMenu = document.querySelector('.mobile-menu');
+    let mobileOpen = false;
+
+    // toggle mobile menu
+    if (hamburger) {
+        hamburger.addEventListener('click', function () {
+            mobileOpen = !mobileOpen;
+            mobileMenu.classList.toggle('open', mobileOpen);
+            this.setAttribute('aria-expanded', mobileOpen ? 'true' : 'false');
+            mobileMenu.setAttribute('aria-hidden', mobileOpen ? 'false' : 'true');
+        });
+    }
+
+    window.addEventListener("scroll", () => {
+        let currentScroll = window.pageYOffset;
+
+        // nếu menu mobile đang mở thì không ẩn header
+        if (mobileOpen) { lastScroll = currentScroll; return; }
+
+        if (currentScroll < navbarHeight) {
+            navbar.classList.remove("navbar-hidden");
+            navbar.classList.add("navbar-visible");
+        } else if (currentScroll > lastScroll && currentScroll > navbarHeight + 20) {
+            // Cuộn xuống → ẩn (thêm threshold 20px tránh nhấp nháy)
+            navbar.classList.add("navbar-hidden");
+            navbar.classList.remove("navbar-visible");
+        } else {
+            // Cuộn lên → hiện
+            navbar.classList.remove("navbar-hidden");
+            navbar.classList.add("navbar-visible");
+        }
+
+        lastScroll = currentScroll;
+    }, { passive: true });
+</script>
+
+</body>
+</html>
+
